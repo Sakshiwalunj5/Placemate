@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PlaceMate - Interview Questions Feed</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/questions.css">
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="nav-brand">
+        <div class="brand-icon-box">&#10003;</div>
+        <span>PlaceMate</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html" data-nav="home">Home</a></li>
+        <li><a href="questions.html" data-nav="questions">Questions</a></li>
+        <li><a href="post-question.html" data-nav="post-question">Post Question</a></li>
+        <li><a href="my-prep.html" data-nav="my-prep">My Prep List</a></li>
+        <li><a href="ai-suggestions.html" data-nav="ai-suggestions">AI Suggestions</a></li>
+        <li id="nav-admin-item" class="hidden"><a href="index.html#admin" data-nav="admin">Admin</a></li>
+      </ul>
+
+      <div class="nav-user">
+        <span id="nav-user-name" class="user-tag hidden"></span>
+        <span id="nav-user-role" class="role-badge hidden"></span>
+        <button type="button" id="nav-logout-btn" class="btn btn-outline btn-sm hidden">Logout</button>
+        <a id="nav-login-link" href="auth.html" class="btn btn-primary btn-sm hidden">Login / Register</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="feed-page">
+    <div class="container">
+      
+      <!-- Feed Header & CTA -->
+      <div class="feed-header">
+        <div class="feed-header-top">
+          <div class="feed-title">
+            <h1>Interview Questions Feed</h1>
+            <p>Explore real interview questions shared by students across top companies.</p>
+          </div>
+          <a href="post-question.html" class="btn-post-cta">+ Post a Question</a>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="search-container">
+          <span class="search-icon">&#128269;</span>
+          <input
+            type="text"
+            id="search-input"
+            class="search-input"
+            placeholder="Search questions by title, problem details, or keyword..."
+            autocomplete="off"
+          />
+        </div>
+
+        <!-- Filter Controls Card -->
+        <div class="filter-card">
+          <div class="filter-grid">
+            
+            <!-- 1. Company Filter -->
+            <div class="filter-group">
+              <label class="filter-label" for="filter-company">Company</label>
+              <select id="filter-company" class="filter-select">
+                <option value="All">All Companies</option>
+              </select>
+            </div>
+
+            <!-- 2. Role Filter -->
+            <div class="filter-group">
+              <label class="filter-label" for="filter-role">Job Role</label>
+              <select id="filter-role" class="filter-select">
+                <option value="All">All Roles</option>
+              </select>
+            </div>
+
+            <!-- 3. Difficulty Filter -->
+            <div class="filter-group">
+              <label class="filter-label" for="filter-difficulty">Difficulty</label>
+              <select id="filter-difficulty" class="filter-select">
+                <option value="All">All Difficulties</option>
+                <option value="Easy">Easy</option>
+                <option value="Medium">Medium</option>
+                <option value="Hard">Hard</option>
+              </select>
+            </div>
+
+            <!-- 4. Topic Filter -->
+            <div class="filter-group">
+              <label class="filter-label" for="filter-topic">Topic</label>
+              <select id="filter-topic" class="filter-select">
+                <option value="All">All Topics</option>
+              </select>
+            </div>
+
+            <!-- Reset Filters Button -->
+            <button type="button" id="btn-reset" class="btn-reset-filters">Reset Filters</button>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Feed Status Bar -->
+      <div class="feed-status-bar">
+        <span>Showing <span id="question-count" class="feed-count">0</span> Questions</span>
+      </div>
+
+      <!-- Questions Status States -->
+      <div id="questions-loading" class="empty-card">
+        <h3>Loading interview questions...</h3>
+      </div>
+
+      <div id="questions-empty" class="empty-card hidden">
+        <h3>No interview questions found</h3>
+        <p>No questions matched your search or filters. Try adjusting your filter options.</p>
+        <button type="button" id="btn-empty-reset" class="btn btn-outline btn-sm">Clear All Filters</button>
+      </div>
+
+      <div id="questions-error" class="empty-card hidden">
+        <h3>Could not load questions</h3>
+        <p id="questions-error-msg" class="error-text"></p>
+      </div>
+
+      <!-- Questions List Mount -->
+      <div id="questions-container" class="questions-list"></div>
+
+      <!-- Question Card Template -->
+      <template id="question-card-template">
+        <div class="question-card">
+          <div class="card-meta-row">
+            <span class="badge-company"></span>
+            <span class="badge-role"></span>
+            <span class="badge-topic"></span>
+            <span class="badge-year"></span>
+            <span class="badge-diff"></span>
+          </div>
+
+          <h2 class="question-title">
+            <a href="#" class="question-title-link"></a>
+          </h2>
+
+          <p class="question-desc"></p>
+
+          <div class="card-bottom-row">
+            <div class="posted-by">
+              Posted by <strong class="author-name"></strong> &bull; <span class="post-date"></span>
+            </div>
+            <div class="card-actions">
+              <span class="card-solutions-count"></span>
+              <button type="button" class="btn-add-prep-feed" title="Add to My Prep List">
+                + Add to Prep
+              </button>
+              <a href="#" class="btn-view-sol">
+                View Solutions &rarr;
+              </a>
+            </div>
+          </div>
+        </div>
+      </template>
+
+    </div>
+  </main>
+
+  <!-- Clean White Footer Bar (13px, Center-Aligned) -->
+  <footer>
+    <div class="container footer-container">
+      <span class="footer-text">PlaceMate &middot; Peer-Driven Interview Preparation Portal</span>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="js/questions.js"></script>
+</body>
+</html>

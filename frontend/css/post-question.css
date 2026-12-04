@@ -1,0 +1,174 @@
+/* Post question page styles */
+
+.post-page {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+  overflow-y: auto; /* Allow smooth scroll if user has small laptop screen */
+}
+
+/* Post Question Card */
+.post-card {
+  width: 100%;
+  max-width: 680px; /* Spacious card for writing question details */
+  background-color: #ffffff;
+  border: 1px solid #f0f2f5;
+  border-radius: 20px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.06);
+  padding: 28px 34px;
+  margin: auto;
+}
+
+.post-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.post-header h1 {
+  font-size: 24px;
+  font-weight: 800;
+  color: #111827;
+  letter-spacing: -0.02em;
+  margin-bottom: 4px;
+}
+
+.post-header p {
+  color: #6b7280;
+  font-size: 14px;
+}
+
+/* Guest Warning Banner */
+.guest-banner {
+  background-color: #fef3c7;
+  border: 1px solid #fde68a;
+  color: #92400e;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.guest-banner a {
+  color: #0d767d;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* Form Layout Rows */
+.form-group {
+  margin-bottom: 14px;
+}
+
+.form-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1f2937;
+  margin-bottom: 5px;
+  text-align: left;
+}
+
+.form-label span.req {
+  color: #dc2626;
+  margin-left: 2px;
+}
+
+/* 2-Column Grid Row for Company & Role */
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+/* 3-Column Grid Row for Topic, Difficulty & Year */
+.form-row-3 {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+/* Form Input & Textarea */
+.form-input {
+  width: 100%;
+  padding: 9px 12px;
+  font-size: 14px;
+  font-family: inherit;
+  color: #111827;
+  background-color: #ffffff;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 9px;
+  outline: none;
+  transition: all 0.15s ease;
+}
+
+.form-input:focus {
+  border-color: #0d767d;
+  box-shadow: 0 0 0 3px rgba(13, 118, 125, 0.12);
+}
+
+.form-input::placeholder {
+  color: #9ca3af;
+  font-size: 13px;
+}
+
+/* Textarea specifically */
+.form-textarea {
+  min-height: 100px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+/* Difficulty dropdown color hints */
+select.form-input {
+  cursor: pointer;
+  background-color: #ffffff;
+}
+
+/* Submit Action Button */
+.post-action {
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.btn-post {
+  background-color: #0d767d;
+  color: #ffffff;
+  padding: 10px 24px;
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 9px;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  box-shadow: 0 2px 6px rgba(13, 118, 125, 0.25);
+}
+
+.btn-post:hover {
+  background-color: #0a5f64;
+}
+
+.btn-cancel {
+  background-color: transparent;
+  color: #6b7280;
+  border: 1px solid #cbd5e1;
+  padding: 9px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.btn-cancel:hover {
+  background-color: #f8fafc;
+  color: #111827;
+}

@@ -1,0 +1,247 @@
+/* Login and registration page styles */
+
+.auth-page {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  overflow: hidden;
+}
+
+/* Main Card */
+.auth-card {
+  width: 100%;
+  max-width: 410px;
+  min-height: 480px; /* Spacious, tall login card */
+  background-color: #ffffff;
+  border: 1px solid #f0f2f5;
+  border-radius: 20px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.06);
+  padding: 32px 34px;
+  display: flex;
+  flex-direction: column;
+  transition: max-width 0.25s ease, min-height 0.25s ease, padding 0.25s ease;
+}
+
+/* Register Card: Fits screen with comfortable margins */
+.auth-card.register-mode {
+  max-width: 495px;
+  min-height: 415px;
+  padding: 20px 28px;
+}
+
+.auth-header {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.auth-card.register-mode .auth-header {
+  margin-bottom: 12px;
+}
+
+.auth-header h1 {
+  font-size: 26px;
+  font-weight: 800;
+  color: #111827;
+  letter-spacing: -0.02em;
+  margin-bottom: 4px;
+}
+
+.auth-card.register-mode .auth-header h1 {
+  font-size: 23px;
+  margin-bottom: 2px;
+}
+
+.auth-header p {
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.auth-card.register-mode .auth-header p {
+  font-size: 13px;
+}
+
+/* Pill-Shaped Segmented Tab Switcher */
+.auth-tabs {
+  display: flex;
+  background-color: #f0f6f6;
+  border-radius: 10px;
+  padding: 4px;
+  margin-bottom: 20px;
+}
+
+.auth-card.register-mode .auth-tabs {
+  margin-bottom: 12px;
+}
+
+.auth-tab {
+  flex: 1;
+  text-align: center;
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #6b7280;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.auth-tab.active {
+  background-color: #ffffff;
+  color: #111827;
+  font-weight: 700;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* 1. LOGIN FORM: 1-Column Layout */
+#login-form {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  justify-content: space-between;
+}
+
+.login-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 5px;
+  margin-bottom: 22px;
+}
+
+.login-group {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Identical 14px font size for Login labels */
+.login-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1f2937;
+  margin-bottom: 6px;
+  text-align: left;
+}
+
+/* 2. REGISTER FORM: 2-Column Compact Layout - Col 1: Label (135px, left-aligned in a straight line) - Col 2: Input (240px) */
+#register-form {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  justify-content: space-between;
+}
+
+.register-grid {
+  display: grid;
+  grid-template-columns: 135px 240px;
+  row-gap: 9px;
+  column-gap: 12px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+  margin-bottom: 14px;
+}
+
+/* Identical 14px font size for Register labels */
+.register-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1f2937;
+  text-align: left;
+}
+
+/* Input container with left icon */
+.input-container {
+  position: relative;
+  width: 100%;
+}
+
+/* Standard Image Icon inside inputs (Clean & Simple) */
+.input-icon-img {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+}
+
+/* Clean Form Inputs (Identical 14px font size across both forms) */
+.form-input {
+  width: 100%;
+  padding: 9px 12px 9px 36px; /* Space for the image icon on left */
+  font-size: 14px;
+  font-family: inherit;
+  color: #111827;
+  background-color: #ffffff;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 9px;
+  outline: none;
+  transition: all 0.15s ease;
+}
+
+/* Select element does not need icon */
+select.form-input {
+  padding-left: 12px;
+  cursor: pointer;
+}
+
+.form-input:focus {
+  border-color: #0d767d;
+  box-shadow: 0 0 0 3px rgba(13, 118, 125, 0.12);
+}
+
+.form-input::placeholder {
+  color: #9ca3af;
+  font-size: 14px;
+}
+
+/* Submit Action Button with Arrow */
+.form-action {
+  margin-top: auto;
+}
+
+.auth-submit-btn {
+  background-color: #0d767d;
+  color: #ffffff;
+  padding: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 9px;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  box-shadow: 0 2px 6px rgba(13, 118, 125, 0.25);
+}
+
+.auth-submit-btn:hover {
+  background-color: #0a5f64;
+}
+
+/* Bottom Switch Link: "New here? Create an account" */
+.auth-switch-text {
+  text-align: center;
+  margin-top: 10px;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.auth-switch-link {
+  color: #0d767d;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+  background: none;
+  border: none;
+  font-size: 13px;
+  font-family: inherit;
+}
+
+.auth-switch-link:hover {
+  color: #0a5f64;
+}

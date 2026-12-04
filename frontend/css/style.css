@@ -1,0 +1,316 @@
+/* Global theme and layout styles */
+
+:root {
+  --primary: #0d767d;        /* Deep Teal */
+  --primary-hover: #0a5f64;
+  --primary-light: #d8f0ed;   /* Soft Mint */
+
+  --bg-page: #edf5f5;
+  --bg-card: #ffffff;
+  --border-color: #e5e7eb;
+  --border-focus: #0d767d;
+
+  --text-main: #111827;
+  --text-secondary: #4b5563;
+  --text-muted: #6b7280;
+
+  --success: #0d767d;
+  --success-bg: #d8f0ed;
+  --success-border: #b6e4df;
+
+  --error: #b91c1c;
+  --error-bg: #fef2f2;
+  --error-border: #fecaca;
+
+  --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family);
+  /* Soft, clean minty pastel background with subtle organic gradient */
+  background-color: #edf5f5;
+  background-image: 
+    radial-gradient(circle at 10% 20%, #dcf0ee 0%, transparent 45%),
+    radial-gradient(circle at 90% 80%, #d6ece9 0%, transparent 50%);
+  background-attachment: fixed;
+  color: var(--text-main);
+  line-height: 1.4;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; /* Fits screen with 0 scrolling */
+}
+
+/* Page Container */
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Top Navbar */
+.navbar {
+  background-color: #ffffff;
+  border-bottom: 1px solid #f0f2f5;
+  height: 60px;
+  flex-shrink: 0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+}
+
+.nav-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+}
+
+/* Logo with teal checkmark box */
+.nav-brand {
+  font-size: 20px;
+  font-weight: 800;
+  color: #111827;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  letter-spacing: -0.02em;
+}
+
+.brand-icon-box {
+  width: 26px;
+  height: 26px;
+  background-color: #0d767d;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  list-style: none;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.15s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--primary);
+}
+
+.nav-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.user-tag {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.role-badge {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 5px;
+  text-transform: capitalize;
+}
+
+.role-badge.student {
+  background-color: #d8f0ed;
+  color: #0d767d;
+  border: 1px solid #b6e4df;
+}
+
+.role-badge.admin {
+  background-color: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+}
+
+.btn-outline {
+  background-color: transparent;
+  border-color: #cbd5e1;
+  color: var(--text-secondary);
+}
+
+.btn-outline:hover {
+  background-color: #f8fafc;
+  color: var(--text-main);
+}
+
+.btn-sm {
+  padding: 6px 14px;
+  font-size: 13px;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Form Layout & Input Utility Classes */
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 6px;
+  text-align: left;
+}
+
+.form-input {
+  width: 100%;
+  display: block;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-family: inherit;
+  color: #111827;
+  background-color: #ffffff;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 9px;
+  outline: none;
+  transition: all 0.15s ease;
+  box-sizing: border-box;
+}
+
+.form-input:focus {
+  border-color: #0d767d;
+  box-shadow: 0 0 0 3px rgba(13, 118, 125, 0.12);
+}
+
+.form-input::placeholder {
+  color: #9ca3af;
+  font-size: 13px;
+}
+
+select.form-input {
+  cursor: pointer;
+  background-color: #ffffff;
+}
+
+textarea.form-input {
+  resize: vertical;
+  min-height: 80px;
+  line-height: 1.5;
+}
+
+/* Shared Helper & Status Text Classes */
+.req {
+  color: #dc2626;
+  margin-left: 2px;
+}
+
+.loading-text {
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.error-text {
+  color: #dc2626;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Alert Boxes */
+.alert {
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  margin-bottom: 14px;
+  text-align: center;
+}
+
+.alert-action-link {
+  color: #0d767d;
+  font-weight: 700;
+  text-decoration: underline;
+  margin-left: 6px;
+}
+
+.alert-success {
+  background-color: var(--success-bg);
+  color: var(--success);
+  border: 1px solid var(--success-border);
+}
+
+.alert-error {
+  background-color: var(--error-bg);
+  color: var(--error);
+  border: 1px solid var(--error-border);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Bottom Footer Bar - Center-aligned, 13px */
+footer {
+  flex-shrink: 0;
+  background-color: #ffffff;
+  border-top: 1px solid #f0f2f5;
+  padding: 8px 0;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: center; /* Center-aligned */
+  align-items: center;
+}
+
+.footer-text {
+  font-size: 13px; /* 13px font size */
+  color: #6b7280;
+}

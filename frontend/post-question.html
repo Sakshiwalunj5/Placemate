@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PlaceMate - Post Interview Question</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/post-question.css">
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="nav-brand">
+        <div class="brand-icon-box">&#10003;</div>
+        <span>PlaceMate</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html" data-nav="home">Home</a></li>
+        <li><a href="questions.html" data-nav="questions">Questions</a></li>
+        <li><a href="post-question.html" data-nav="post-question">Post Question</a></li>
+        <li><a href="my-prep.html" data-nav="my-prep">My Prep List</a></li>
+        <li><a href="ai-suggestions.html" data-nav="ai-suggestions">AI Suggestions</a></li>
+        <li id="nav-admin-item" class="hidden"><a href="index.html#admin" data-nav="admin">Admin</a></li>
+      </ul>
+
+      <div class="nav-user">
+        <span id="nav-user-name" class="user-tag hidden"></span>
+        <span id="nav-user-role" class="role-badge hidden"></span>
+        <button type="button" id="nav-logout-btn" class="btn btn-outline btn-sm hidden">Logout</button>
+        <a id="nav-login-link" href="auth.html" class="btn btn-primary btn-sm hidden">Login / Register</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="post-page">
+    <div class="post-card">
+      
+      <!-- Header -->
+      <div class="post-header">
+        <h1>Post Interview Question</h1>
+        <p>Share a question you faced in an interview to help your peers prepare.</p>
+      </div>
+
+      <!-- Guest Warning (Visible if user is not logged in) -->
+      <div id="guest-banner" class="guest-banner hidden">
+        <span>⚠️ You are browsing as a guest. Please login to post a question.</span>
+        <a href="auth.html">Login here &rarr;</a>
+      </div>
+
+      <!-- Alert Box for Success/Error -->
+      <div id="alert-box" class="alert hidden">
+        <span id="alert-message"></span>
+        <a id="alert-existing-link" href="#" class="alert-action-link hidden">View Existing Question &rarr;</a>
+      </div>
+
+      <!-- Post Question Form -->
+      <form id="post-question-form">
+        
+        <!-- 1. Question Title -->
+        <div class="form-group">
+          <label class="form-label" for="q-title">Question Title <span class="req">*</span></label>
+          <input
+            type="text"
+            id="q-title"
+            class="form-input"
+            placeholder="e.g. Find the Longest Substring Without Repeating Characters"
+            required
+            maxlength="200"
+          />
+        </div>
+
+        <!-- 2. Company Name & Job Role (2 Columns) -->
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label" for="q-company">Company Name <span class="req">*</span></label>
+            <input
+              type="text"
+              id="q-company"
+              class="form-input"
+              placeholder="e.g. TCS, Infosys, Google, Amazon"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="q-role">Job Role <span class="req">*</span></label>
+            <input
+              type="text"
+              id="q-role"
+              class="form-input"
+              placeholder="e.g. Software Engineer, Data Analyst"
+              required
+            />
+          </div>
+        </div>
+
+        <!-- 3. Topic, Difficulty & Interview Year (3 Columns) -->
+        <div class="form-row-3">
+          <div class="form-group">
+            <label class="form-label" for="q-topic">Topic / Category <span class="req">*</span></label>
+            <input
+              type="text"
+              id="q-topic"
+              class="form-input"
+              placeholder="e.g. Arrays, DBMS, SQL, Strings"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="q-difficulty">Difficulty <span class="req">*</span></label>
+            <select id="q-difficulty" class="form-input" required>
+              <option value="Easy">Easy</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="Hard">Hard</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="q-year">Interview Year <span class="req">*</span></label>
+            <select id="q-year" class="form-input" required>
+              <option value="2026" selected>2026</option>
+              <option value="2025">2025</option>
+              <option value="2024">2024</option>
+              <option value="2023">2023</option>
+              <option value="2022">2022</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 4. Detailed Question Description / Problem Statement -->
+        <div class="form-group">
+          <label class="form-label" for="q-description">Detailed Problem Statement / Description <span class="req">*</span></label>
+          <textarea
+            id="q-description"
+            class="form-input form-textarea"
+            rows="5"
+            placeholder="Provide the complete problem description, sample inputs/outputs, edge cases, constraints, or any follow-up questions the interviewer asked..."
+            required
+          ></textarea>
+        </div>
+
+        <!-- 5. Action Buttons -->
+        <div class="post-action">
+          <button type="button" class="btn-cancel" onclick="window.location.href='index.html'">Cancel</button>
+          <button type="submit" id="submit-btn" class="btn-post">Post Question &rarr;</button>
+        </div>
+
+      </form>
+
+    </div>
+  </main>
+
+  <!-- Clean White Footer Bar (13px, Center-Aligned) -->
+  <footer>
+    <div class="container footer-container">
+      <span class="footer-text">PlaceMate &middot; Peer-Driven Interview Preparation Portal</span>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="js/post-question.js"></script>
+</body>
+</html>

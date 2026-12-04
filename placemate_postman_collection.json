@@ -1,0 +1,326 @@
+{
+  "info": {
+    "name": "PlaceMate API - Step 1 & 2 (Auth + Post Question)",
+    "description": "Postman Collection for PlaceMate API testing",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000/api",
+      "type": "string"
+    },
+    {
+      "key": "authToken",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "0. Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["health"]
+        }
+      }
+    },
+    {
+      "name": "1. Login User",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var jsonData = pm.response.json();",
+              "if (jsonData.token) {",
+              "    pm.collectionVariables.set('authToken', jsonData.token);",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"walunjsakshi277@gmail.com\",\n  \"password\": \"your_password\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/auth/login",
+          "host": ["{{baseUrl}}"],
+          "path": ["auth", "login"]
+        }
+      }
+    },
+    {
+      "name": "2. Post Question (Protected)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{authToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Reverse a Linked List in Groups of K\",\n  \"company\": \"Amazon\",\n  \"role\": \"SDE-1\",\n  \"topic\": \"Linked List\",\n  \"difficulty\": \"Hard\",\n  \"year\": 2026,\n  \"description\": \"Given the head of a linked list, reverse the nodes of the list k at a time, and return the modified list.\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/questions",
+          "host": ["{{baseUrl}}"],
+          "path": ["questions"]
+        }
+      }
+    },
+    {
+      "name": "3. Get All Questions (Public)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/questions",
+          "host": ["{{baseUrl}}"],
+          "path": ["questions"]
+        }
+      }
+    },
+    {
+      "name": "4. Get Question By ID (Public)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/questions/6b018ce273ba90f2a3e32f69",
+          "host": ["{{baseUrl}}"],
+          "path": ["questions", "6b018ce273ba90f2a3e32f69"]
+        }
+      }
+    },
+    {
+      "name": "5. Get Solutions For Question (Public)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/questions/6b018ce273ba90f2a3e32f69/solutions",
+          "host": ["{{baseUrl}}"],
+          "path": ["questions", "6b018ce273ba90f2a3e32f69", "solutions"]
+        }
+      }
+    },
+    {
+      "name": "6. Add Solution (Protected)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{authToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"approachName\": \"Optimal Two Pointers\",\n  \"timeComplexity\": \"O(N log N)\",\n  \"spaceComplexity\": \"O(1)\",\n  \"language\": \"Java\",\n  \"explanation\": \"Sort array first and use two pointers from front and back.\",\n  \"code\": \"public int[] twoSum(...) { ... }\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/questions/6b018ce273ba90f2a3e32f69/solutions",
+          "host": ["{{baseUrl}}"],
+          "path": ["questions", "6b018ce273ba90f2a3e32f69", "solutions"]
+        }
+      }
+    },
+    {
+      "name": "7. Upvote Solution (Protected)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{authToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/solutions/6b07f1805fdb0d7dea837295/upvote",
+          "host": ["{{baseUrl}}"],
+          "path": ["solutions", "6b07f1805fdb0d7dea837295", "upvote"]
+        }
+      }
+    },
+    {
+      "name": "8. Get My Prep List (Protected)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{authToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/prep",
+          "host": ["{{baseUrl}}"],
+          "path": ["prep"]
+        }
+      }
+    },
+    {
+      "name": "9. Add Portal Question to Prep (Protected)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{authToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"questionId\": \"6b018ce273ba90f2a3e32f69\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/prep",
+          "host": ["{{baseUrl}}"],
+          "path": ["prep"]
+        }
+      }
+    },
+    {
+      "name": "10. Add Custom Private Question (Protected)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{authToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Implement Trie (Prefix Tree)\",\n  \"company\": \"Microsoft\",\n  \"difficulty\": \"Medium\",\n  \"topic\": \"Trees & Tries\",\n  \"notes\": \"Review insert, search, and startsWith methods.\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/prep/custom",
+          "host": ["{{baseUrl}}"],
+          "path": ["prep", "custom"]
+        }
+      }
+    },
+    {
+      "name": "11. Update Prep Status (Protected)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{authToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"Solved\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/prep/PREP_ITEM_ID/status",
+          "host": ["{{baseUrl}}"],
+          "path": ["prep", "PREP_ITEM_ID", "status"]
+        }
+      }
+    },
+    {
+      "name": "12. Update Prep Notes (Protected)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{authToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"notes\": \"Mastered the two pointer approach in O(N log N) space O(1).\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/prep/PREP_ITEM_ID/notes",
+          "host": ["{{baseUrl}}"],
+          "path": ["prep", "PREP_ITEM_ID", "notes"]
+        }
+      }
+    },
+    {
+      "name": "13. Delete Prep Item (Protected)",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{authToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/prep/PREP_ITEM_ID",
+          "host": ["{{baseUrl}}"],
+          "path": ["prep", "PREP_ITEM_ID"]
+        }
+      }
+    },
+    {
+      "name": "14. Generate AI Question Suggestions (Public)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"company\": \"Amazon\",\n  \"role\": \"Software Development Engineer (SDE-1)\",\n  \"difficulty\": \"Medium\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/ai/suggestions",
+          "host": ["{{baseUrl}}"],
+          "path": ["ai", "suggestions"]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PlaceMate - Login & Register</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="nav-brand">
+        <div class="brand-icon-box">&#10003;</div>
+        <span>PlaceMate</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html" data-nav="home">Home</a></li>
+        <li><a href="questions.html" data-nav="questions">Questions</a></li>
+        <li><a href="post-question.html" data-nav="post-question">Post Question</a></li>
+        <li><a href="my-prep.html" data-nav="my-prep">My Prep List</a></li>
+        <li><a href="ai-suggestions.html" data-nav="ai-suggestions">AI Suggestions</a></li>
+        <li id="nav-admin-item" class="hidden"><a href="index.html#admin" data-nav="admin">Admin</a></li>
+      </ul>
+
+      <div class="nav-user">
+        <span id="nav-user-name" class="user-tag hidden"></span>
+        <span id="nav-user-role" class="role-badge hidden"></span>
+        <button type="button" id="nav-logout-btn" class="btn btn-outline btn-sm hidden">Logout</button>
+        <a id="nav-login-link" href="auth.html" class="btn btn-primary btn-sm hidden">Login / Register</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="auth-page">
+    <div id="auth-card" class="auth-card">
+
+      <!-- Header -->
+      <div class="auth-header">
+        <h1 id="form-title">Welcome back</h1>
+        <p id="form-subtitle">Enter your credentials to access your account</p>
+      </div>
+
+      <!-- Pill Segmented Tabs -->
+      <div class="auth-tabs">
+        <button type="button" id="tab-login" class="auth-tab active">Login</button>
+        <button type="button" id="tab-register" class="auth-tab">Register</button>
+      </div>
+
+      <!-- Alert Box -->
+      <div id="alert-box" class="alert hidden"></div>
+
+      <!-- Login Form -->
+      <form id="login-form">
+        <div class="login-fields">
+          <!-- Email Field with PNG Image -->
+          <div class="login-group">
+            <label class="login-label" for="login-email">Email address</label>
+            <div class="input-container">
+              <img src="images/email.png" class="input-icon-img" alt="Email icon" />
+              <input
+                type="email"
+                id="login-email"
+                class="form-input"
+                placeholder="student@example.com"
+                required
+                autocomplete="email"
+              />
+            </div>
+          </div>
+
+          <!-- Password Field with PNG Image -->
+          <div class="login-group">
+            <label class="login-label" for="login-password">Password</label>
+            <div class="input-container">
+              <img src="images/lock.png" class="input-icon-img" alt="Password lock icon" />
+              <input
+                type="password"
+                id="login-password"
+                class="form-input"
+                placeholder="Enter your password"
+                required
+                autocomplete="current-password"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-action">
+          <button type="submit" id="login-btn" class="btn btn-block auth-submit-btn">
+            Login &rarr;
+          </button>
+        </div>
+
+        <!-- Switch Link -->
+        <div class="auth-switch-text">
+          New here? <button type="button" class="auth-switch-link" onclick="switchTab('register')">Create an account</button>
+        </div>
+      </form>
+
+      <!-- Register Form -->
+      <form id="register-form" class="hidden">
+        <div class="register-grid">
+          <!-- 1. Full Name with PNG Image -->
+          <label class="register-label" for="reg-name">Full Name</label>
+          <div class="input-container">
+            <img src="images/user.png" class="input-icon-img" alt="User icon" />
+            <input
+              type="text"
+              id="reg-name"
+              class="form-input"
+              placeholder="e.g. Sakshi Walunj"
+              required
+              autocomplete="name"
+            />
+          </div>
+
+          <!-- 2. Email Address with PNG Image -->
+          <label class="register-label" for="reg-email">Email Address</label>
+          <div class="input-container">
+            <img src="images/email.png" class="input-icon-img" alt="Email icon" />
+            <input
+              type="email"
+              id="reg-email"
+              class="form-input"
+              placeholder="e.g. sakshi@gmail.com"
+              required
+              autocomplete="email"
+            />
+          </div>
+
+          <!-- 3. Role -->
+          <label class="register-label" for="reg-role">Role</label>
+          <div class="input-container">
+            <select id="reg-role" class="form-input">
+              <option value="student" selected>Student</option>
+              <option value="admin">Admin</option>
+            </select>
+          </div>
+
+          <!-- 4. Password with PNG Image -->
+          <label class="register-label" for="reg-password">Password</label>
+          <div class="input-container">
+            <img src="images/lock.png" class="input-icon-img" alt="Password lock icon" />
+            <input
+              type="password"
+              id="reg-password"
+              class="form-input"
+              placeholder="Minimum 6 characters"
+              required
+              minlength="6"
+              autocomplete="new-password"
+            />
+          </div>
+
+          <!-- 5. Confirm Password with PNG Image -->
+          <label class="register-label" for="reg-confirm-password">Confirm Password</label>
+          <div class="input-container">
+            <img src="images/lock.png" class="input-icon-img" alt="Password lock icon" />
+            <input
+              type="password"
+              id="reg-confirm-password"
+              class="form-input"
+              placeholder="Re-enter password"
+              required
+              autocomplete="new-password"
+            />
+          </div>
+        </div>
+
+        <div class="form-action">
+          <button type="submit" id="register-btn" class="btn btn-block auth-submit-btn">
+            Create Account &rarr;
+          </button>
+        </div>
+
+        <!-- Switch Link -->
+        <div class="auth-switch-text">
+          Already have an account? <button type="button" class="auth-switch-link" onclick="switchTab('login')">Login</button>
+        </div>
+      </form>
+
+    </div>
+  </main>
+
+  <!-- Clean White Footer Bar with Center-Aligned Text (13px) -->
+  <footer>
+    <div class="container footer-container">
+      <span class="footer-text">PlaceMate &middot; Peer-Driven Interview Preparation Portal</span>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

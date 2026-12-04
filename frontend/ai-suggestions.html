@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PlaceMate - AI Question Suggestions</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/ai-suggestions.css">
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="nav-brand">
+        <div class="brand-icon-box">&#10003;</div>
+        <span>PlaceMate</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html" data-nav="home">Home</a></li>
+        <li><a href="questions.html" data-nav="questions">Questions</a></li>
+        <li><a href="post-question.html" data-nav="post-question">Post Question</a></li>
+        <li><a href="my-prep.html" data-nav="my-prep">My Prep List</a></li>
+        <li><a href="ai-suggestions.html" data-nav="ai-suggestions">AI Suggestions</a></li>
+        <li id="nav-admin-item" class="hidden"><a href="index.html#admin" data-nav="admin">Admin</a></li>
+      </ul>
+
+      <div class="nav-user">
+        <span id="nav-user-name" class="user-tag hidden"></span>
+        <span id="nav-user-role" class="role-badge hidden"></span>
+        <button type="button" id="nav-logout-btn" class="btn btn-outline btn-sm hidden">Logout</button>
+        <a id="nav-login-link" href="auth.html" class="btn btn-primary btn-sm hidden">Login / Register</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="ai-page">
+    <div class="container">
+
+      <!-- Page Header -->
+      <div class="ai-header-row">
+        <div>
+          <h1 class="ai-page-title">AI Interview Question Suggestions</h1>
+          <p class="ai-page-subtitle">
+            Target your preparation by company and job role. PlaceMate AI curates 10 high-probability technical interview questions with 1-click addition to your private prep list.
+          </p>
+        </div>
+      </div>
+
+      <!-- 1. AI Generator Control Card -->
+      <div class="ai-control-card">
+        <form id="ai-generator-form">
+          <div class="ai-controls-grid">
+            <!-- Company Selection -->
+            <div class="form-group">
+              <label class="form-label" for="ai-company-select">Target Company *</label>
+              <select id="ai-company-select" class="form-input">
+                <option value="Google">Google</option>
+                <option value="Amazon">Amazon</option>
+                <option value="Microsoft">Microsoft</option>
+                <option value="TCS">TCS (Tata Consultancy Services)</option>
+                <option value="Infosys">Infosys</option>
+                <option value="Accenture">Accenture</option>
+                <option value="Wipro">Wipro</option>
+                <option value="Cognizant">Cognizant</option>
+                <option value="Capgemini">Capgemini</option>
+                <option value="Meta">Meta</option>
+                <option value="Apple">Apple</option>
+                <option value="Netflix">Netflix</option>
+                <option value="custom">Other (Enter custom company)...</option>
+              </select>
+            </div>
+
+            <!-- Optional Custom Company Text Input (Initially hidden) -->
+            <div id="custom-company-group" class="form-group hidden">
+              <label class="form-label" for="ai-custom-company">Custom Company Name *</label>
+              <input
+                type="text"
+                id="ai-custom-company"
+                class="form-input"
+                placeholder="e.g. Uber, Zomato, Swiggy, Oracle"
+              />
+            </div>
+
+            <!-- Target Role Selection -->
+            <div class="form-group">
+              <label class="form-label" for="ai-role-select">Target Role *</label>
+              <select id="ai-role-select" class="form-input">
+                <option value="Software Development Engineer (SDE-1)" selected>Software Development Engineer (SDE-1)</option>
+                <option value="Systems Engineer">Systems Engineer</option>
+                <option value="Associate Software Engineer">Associate Software Engineer</option>
+                <option value="Frontend Developer">Frontend Developer</option>
+                <option value="Backend Developer">Backend Developer</option>
+                <option value="Full Stack Web Developer">Full Stack Web Developer</option>
+                <option value="Data Analyst">Data Analyst</option>
+              </select>
+            </div>
+
+            <!-- Target Difficulty -->
+            <div class="form-group">
+              <label class="form-label" for="ai-diff-select">Target Difficulty</label>
+              <select id="ai-diff-select" class="form-input">
+                <option value="All">Balanced Mix (Recommended)</option>
+                <option value="Easy">Easy Level</option>
+                <option value="Medium">Medium Level</option>
+                <option value="Hard">Hard Level</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Submit Button Row -->
+          <div class="ai-action-row">
+            <button type="submit" id="btn-generate-ai" class="btn-generate-ai">
+              &#10024; Generate 10 AI Questions
+            </button>
+            <span class="ai-speed-hint">Powered by PlaceMate AI &middot; Generates instant curated questions</span>
+          </div>
+        </form>
+      </div>
+
+      <!-- Mandatory Compliance & Accuracy Disclaimer Banner -->
+      <div class="ai-disclaimer-banner">
+        <span class="disclaimer-icon">&#9888;&#65039;</span>
+        <p class="disclaimer-text">
+          <strong>Important Notice:</strong> These questions are generated by AI based on historical hiring trends and company syllabus patterns. They are <strong>suggested for preparation and practice</strong>, not confirmed real questions from active interview sessions.
+        </p>
+      </div>
+
+      <!-- Results Header (Hidden initially) -->
+      <div id="ai-results-header" class="ai-results-header hidden">
+        <h2 id="ai-results-title" class="results-heading">
+          Generated 10 Questions for <strong id="ai-results-company"></strong> &middot; <span id="ai-results-role"></span>
+        </h2>
+        <span class="results-count-pill">10 Questions</span>
+      </div>
+
+      <!-- 2. AI Status States -->
+      <div id="ai-empty-state" class="ai-empty-card">
+        <div class="ai-empty-icon">&#129302;</div>
+        <h3 class="ai-empty-title">Ready to Generate Targeted Questions?</h3>
+        <p class="ai-empty-text">
+          Choose your target company and job role above, then click <strong>"Generate 10 AI Questions"</strong> to practice real interview concepts.
+        </p>
+      </div>
+
+      <div id="ai-loading-state" class="ai-loading-box hidden">
+        <div class="ai-spinner"></div>
+        <h3 id="ai-loading-title" class="ai-loading-title"></h3>
+        <p class="ai-loading-subtitle">
+          Analyzing historical interview patterns, core concepts, and difficulty tier.
+        </p>
+      </div>
+
+      <div id="ai-error-state" class="ai-empty-card hidden">
+        <p id="ai-error-text" class="ai-error-text"></p>
+        <button type="button" id="btn-ai-retry" class="btn btn-outline btn-sm">Try Again</button>
+      </div>
+
+      <!-- AI Results Mount Container -->
+      <div id="ai-results-mount" class="ai-results-list"></div>
+
+      <!-- AI Question Card Template -->
+      <template id="ai-question-card-template">
+        <div class="ai-question-card">
+          <div class="ai-card-top-row">
+            <div class="ai-badges-left">
+              <span class="badge-num"></span>
+              <span class="badge-company"></span>
+              <span class="badge-role"></span>
+              <span class="badge-topic"></span>
+              <span class="badge-diff"></span>
+            </div>
+          </div>
+
+          <h3 class="ai-q-title"></h3>
+          <p class="ai-q-desc"></p>
+
+          <div class="ai-q-focus hidden">
+            <strong>&#128161; Interview Focus:</strong> <span class="ai-focus-text"></span>
+          </div>
+
+          <div class="ai-card-bottom-row">
+            <span class="ai-card-disclaimer">
+              &#129302; Suggested by AI &middot; Not confirmed real
+            </span>
+
+            <button
+              type="button"
+              class="btn-add-ai-prep"
+              title="Save this question directly to your private Prep List"
+            >
+              + Add to My Prep List
+            </button>
+          </div>
+        </div>
+      </template>
+
+    </div>
+  </main>
+
+  <!-- Clean White Footer Bar (13px, Center-Aligned) -->
+  <footer>
+    <div class="container footer-container">
+      <span class="footer-text">PlaceMate &middot; Peer-Driven Interview Preparation Portal</span>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="js/ai-suggestions.js"></script>
+</body>
+</html>

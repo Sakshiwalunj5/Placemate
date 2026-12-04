@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PlaceMate - Question & Solutions</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/question-detail.css">
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="nav-brand">
+        <div class="brand-icon-box">&#10003;</div>
+        <span>PlaceMate</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html" data-nav="home">Home</a></li>
+        <li><a href="questions.html" data-nav="questions">Questions</a></li>
+        <li><a href="post-question.html" data-nav="post-question">Post Question</a></li>
+        <li><a href="my-prep.html" data-nav="my-prep">My Prep List</a></li>
+        <li><a href="ai-suggestions.html" data-nav="ai-suggestions">AI Suggestions</a></li>
+        <li id="nav-admin-item" class="hidden"><a href="index.html#admin" data-nav="admin">Admin</a></li>
+      </ul>
+
+      <div class="nav-user">
+        <span id="nav-user-name" class="user-tag hidden"></span>
+        <span id="nav-user-role" class="role-badge hidden"></span>
+        <button type="button" id="nav-logout-btn" class="btn btn-outline btn-sm hidden">Logout</button>
+        <a id="nav-login-link" href="auth.html" class="btn btn-primary btn-sm hidden">Login / Register</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="detail-page">
+    <div class="container">
+      
+      <!-- Back Navigation Link -->
+      <div class="back-nav">
+        <a href="questions.html" class="back-link">&larr; Back to All Questions</a>
+      </div>
+
+      <!-- 1. Question Status & Header Card -->
+      <div id="question-loading" class="question-detail-card">
+        <p class="loading-text">Loading question details...</p>
+      </div>
+
+      <div id="question-error" class="question-detail-card hidden">
+        <p id="question-error-msg" class="error-text"></p>
+        <a href="questions.html" class="back-link">&larr; Return to Questions Feed</a>
+      </div>
+
+      <div id="question-detail-card" class="question-detail-card hidden">
+        <div class="detail-meta-row">
+          <span id="detail-company" class="badge-company"></span>
+          <span id="detail-role" class="badge-role"></span>
+          <span id="detail-topic" class="badge-topic"></span>
+          <span id="detail-year" class="badge-year"></span>
+          <span id="detail-diff" class="badge-diff"></span>
+        </div>
+
+        <h1 id="detail-title" class="detail-title"></h1>
+        <div id="detail-description" class="detail-description"></div>
+
+        <div class="detail-author-row">
+          <span>Posted by <strong id="detail-author"></strong> &bull; <span id="detail-date"></span></span>
+          <div class="detail-author-actions">
+            <button type="button" id="btn-detail-add-prep" class="btn-add-prep-detail">
+              + Add to Prep List
+            </button>
+            <a href="#add-solution-card" class="post-approach-link">
+              + Post Your Approach
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Solutions List Header & Container -->
+      <div class="solutions-section-header">
+        <h2 class="solutions-title">
+          Solutions <span id="solutions-count-badge" class="solutions-count-pill">0</span>
+        </h2>
+        <a href="#add-solution-card" class="btn-add-sol-shortcut">+ Add Your Solution</a>
+      </div>
+
+      <!-- Empty / Error Solutions States -->
+      <div id="solutions-empty" class="solution-card empty-solutions-card hidden">
+        <h4 class="empty-solutions-title">No solutions posted yet!</h4>
+        <p class="empty-solutions-text">
+          Be the first student to contribute an approach with code and complexity.
+        </p>
+        <a href="#add-solution-card" class="btn btn-primary btn-sm">Add Solution &rarr;</a>
+      </div>
+
+      <div id="solutions-error" class="solution-card hidden">
+        <p id="solutions-error-msg" class="error-text"></p>
+      </div>
+
+      <!-- Solutions Cards Mount -->
+      <div id="solutions-mount"></div>
+
+      <!-- Solution Card Template -->
+      <template id="solution-card-template">
+        <div class="solution-card">
+          <div class="solution-top-row">
+            <div class="approach-title"></div>
+            <div class="complexity-pills">
+              <span class="pill-complexity pill-time" title="Time Complexity"></span>
+              <span class="pill-complexity pill-space" title="Space Complexity"></span>
+              <span class="pill-lang"></span>
+            </div>
+          </div>
+
+          <p class="solution-explanation"></p>
+
+          <div class="code-container">
+            <div class="code-header">
+              <span class="code-lang-label"></span>
+              <button type="button" class="btn-copy-code">Copy Code</button>
+            </div>
+            <pre class="code-block"><code class="code-content"></code></pre>
+          </div>
+
+          <div class="solution-footer">
+            <div class="solution-author-info">
+              By <strong class="sol-author-name"></strong> &bull; <span class="sol-date"></span>
+            </div>
+            <button type="button" class="btn-upvote" title="Click to upvote this solution">
+              &#9650; <span class="upvote-count">0</span> Upvotes
+            </button>
+          </div>
+        </div>
+      </template>
+
+      <!-- 3. Add Solution Form Card -->
+      <div id="add-solution-card" class="add-solution-card">
+        <h3 class="add-sol-title">Add Your Solution</h3>
+        <p class="add-sol-subtitle">Share your code, approach, and time/space complexity to help other students prepare.</p>
+
+        <!-- Guest Warning Banner (Visible if user is not logged in) -->
+        <div id="sol-guest-banner" class="sol-guest-banner hidden">
+          <span>⚠️ You must be logged in to submit a solution.</span>
+          <a href="auth.html">Login here &rarr;</a>
+        </div>
+
+        <!-- Alert Notification Box -->
+        <div id="sol-alert-box" class="alert hidden"></div>
+
+        <form id="add-solution-form">
+          <!-- Approach Name -->
+          <div class="form-group">
+            <label class="form-label" for="sol-approach">Approach Name *</label>
+            <input
+              type="text"
+              id="sol-approach"
+              class="form-input"
+              placeholder="e.g. Optimal Hash Map Approach, Two Pointers, Brute Force"
+              required
+            />
+          </div>
+
+          <!-- Complexity & Language Row -->
+          <div class="sol-form-grid">
+            <div class="form-group">
+              <label class="form-label" for="sol-time">Time Complexity *</label>
+              <input
+                type="text"
+                id="sol-time"
+                class="form-input"
+                placeholder="e.g. O(N), O(N log N)"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="sol-space">Space Complexity *</label>
+              <input
+                type="text"
+                id="sol-space"
+                class="form-input"
+                placeholder="e.g. O(1), O(N)"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="sol-lang">Language *</label>
+              <select id="sol-lang" class="form-input" required>
+                <option value="Java" selected>Java</option>
+                <option value="C++">C++</option>
+                <option value="Python">Python</option>
+                <option value="JavaScript">JavaScript</option>
+                <option value="C">C</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Explanation -->
+          <div class="form-group">
+            <label class="form-label" for="sol-explanation">Explanation / Logic Summary</label>
+            <textarea
+              id="sol-explanation"
+              class="form-input"
+              rows="3"
+              placeholder="Briefly explain the intuition, algorithm steps, or edge cases handled..."
+            ></textarea>
+          </div>
+
+          <!-- Code Snippet -->
+          <div class="form-group">
+            <label class="form-label" for="sol-code">Solution Code *</label>
+            <textarea
+              id="sol-code"
+              class="form-input form-textarea-code"
+              rows="8"
+              placeholder="Paste your clean, well-formatted code here..."
+              required
+            ></textarea>
+          </div>
+
+          <button type="submit" id="sol-submit-btn" class="btn-submit-sol">
+            Submit Solution &rarr;
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Clean White Footer Bar (13px, Center-Aligned) -->
+  <footer>
+    <div class="container footer-container">
+      <span class="footer-text">PlaceMate &middot; Peer-Driven Interview Preparation Portal</span>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="js/question-detail.js"></script>
+</body>
+</html>

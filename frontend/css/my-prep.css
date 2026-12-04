@@ -1,0 +1,706 @@
+/* My Prep List page styles */
+
+.prep-page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 0 40px 0;
+  overflow-y: auto;
+}
+
+/* Guest Warning Banner */
+.prep-guest-banner {
+  background-color: #ffffff;
+  border: 1px solid #fed7aa;
+  border-left: 5px solid #f97316;
+  border-radius: 16px;
+  padding: 24px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+  margin-top: 20px;
+}
+
+.guest-banner-content {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.guest-banner-icon {
+  font-size: 32px;
+}
+
+.guest-banner-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 4px;
+}
+
+.guest-banner-text {
+  font-size: 13px;
+  color: #6b7280;
+  margin: 0;
+}
+
+/* Page Header */
+.prep-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.prep-page-title {
+  font-size: 26px;
+  font-weight: 800;
+  color: #111827;
+  letter-spacing: -0.02em;
+  margin-bottom: 4px;
+}
+
+.prep-page-subtitle {
+  font-size: 14px;
+  color: #6b7280;
+  margin: 0;
+}
+
+.btn-add-custom {
+  background-color: #0d767d;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 10px 20px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  box-shadow: 0 2px 6px rgba(13, 118, 125, 0.25);
+}
+
+.btn-add-custom:hover {
+  background-color: #0a5f64;
+  transform: translateY(-1px);
+}
+
+/* 1. PROGRESS METRIC CARD */
+.progress-metric-card {
+  background-color: #ffffff;
+  border: 1px solid #f0f2f5;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  padding: 24px 28px;
+  margin-bottom: 22px;
+}
+
+.metric-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.metric-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #0d767d;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.metric-highlight {
+  font-size: 22px;
+  font-weight: 800;
+  color: #111827;
+  margin: 0;
+}
+
+.metric-percent-pill {
+  background-color: #d8f0ed;
+  color: #0d767d;
+  font-size: 14px;
+  font-weight: 800;
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1px solid #bce6e1;
+}
+
+/* HTML5 Progress Bar */
+.progress-bar {
+  width: 100%;
+  height: 12px;
+  border: none;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #e5e7eb;
+  margin-bottom: 20px;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.progress-bar::-webkit-progress-bar {
+  background-color: #e5e7eb;
+  border-radius: 10px;
+}
+
+.progress-bar::-webkit-progress-value {
+  background: linear-gradient(90deg, #0d767d, #14b8a6);
+  border-radius: 10px;
+  transition: width 0.5s ease;
+}
+
+.progress-bar::-moz-progress-bar {
+  background: linear-gradient(90deg, #0d767d, #14b8a6);
+  border-radius: 10px;
+}
+
+/* Quick Stats Breakdown Grid */
+.stats-breakdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid #f3f4f6;
+}
+
+.stat-box {
+  background-color: #f8fafc;
+  border: 1px solid #eef2f5;
+  border-radius: 12px;
+  padding: 12px 16px;
+  text-align: center;
+}
+
+.stat-num {
+  display: block;
+  font-size: 20px;
+  font-weight: 800;
+  color: #111827;
+  margin-bottom: 2px;
+}
+
+.stat-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #6b7280;
+}
+
+.stat-box.stat-solved .stat-num {
+  color: #15803d;
+}
+
+.stat-box.stat-attempted .stat-num {
+  color: #b45309;
+}
+
+.stat-box.stat-not-started .stat-num {
+  color: #4b5563;
+}
+
+/* 2. ADD CUSTOM PRIVATE QUESTION CARD */
+.custom-question-card {
+  background-color: #ffffff;
+  border: 1.5px solid #ccfbf1;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(13, 118, 125, 0.08);
+  padding: 26px 32px;
+  margin-bottom: 22px;
+  animation: slideDown 0.2s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.custom-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.custom-form-title {
+  font-size: 19px;
+  font-weight: 800;
+  color: #111827;
+  margin-bottom: 3px;
+}
+
+.custom-form-desc {
+  font-size: 13px;
+  color: #6b7280;
+  margin: 0;
+}
+
+.btn-close-custom {
+  background: transparent;
+  border: none;
+  font-size: 24px;
+  line-height: 1;
+  color: #9ca3af;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.btn-close-custom:hover {
+  color: #111827;
+  background-color: #f3f4f6;
+}
+
+select.form-input {
+  height: 42px;
+}
+
+/* 3-Column Grid for Company, Difficulty, Topic */
+.custom-grid-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+/* Action Buttons inside Form */
+.custom-actions-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.btn-save-custom {
+  background-color: #0d767d;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 10px 24px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  box-shadow: 0 2px 6px rgba(13, 118, 125, 0.25);
+}
+
+.btn-save-custom:hover {
+  background-color: #0a5f64;
+}
+
+.btn-cancel-flat {
+  background-color: #ffffff;
+  color: #4b5563;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 9px 20px;
+  border-radius: 8px;
+  border: 1.5px solid #d1d5db;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-cancel-flat:hover {
+  background-color: #f3f4f6;
+  color: #111827;
+}
+
+/* 3. FILTER CARD */
+.prep-filter-card {
+  background-color: #ffffff;
+  border: 1px solid #f0f2f5;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+  padding: 14px 20px;
+  margin-bottom: 20px;
+}
+
+.filter-flex-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.search-input-box {
+  flex: 1;
+  min-width: 220px;
+}
+
+.prep-search-input {
+  width: 100%;
+  padding: 9px 14px;
+  font-size: 13px;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 8px;
+  outline: none;
+  color: #111827;
+  transition: all 0.15s ease;
+  box-sizing: border-box;
+}
+
+.prep-search-input:focus {
+  border-color: #0d767d;
+  box-shadow: 0 0 0 3px rgba(13, 118, 125, 0.12);
+}
+
+.filter-select {
+  padding: 9px 14px;
+  font-size: 13px;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 8px;
+  outline: none;
+  background-color: #ffffff;
+  color: #374151;
+  cursor: pointer;
+  height: 38px;
+}
+
+.filter-select:focus {
+  border-color: #0d767d;
+}
+
+.btn-reset-filters {
+  background-color: #ffffff;
+  color: #6b7280;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1.5px solid #d1d5db;
+  padding: 9px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-reset-filters:hover {
+  background-color: #f3f4f6;
+  color: #111827;
+}
+
+/* 4. PREP ITEMS LIST & CARDS */
+.prep-items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.prep-card {
+  background-color: #ffffff;
+  border: 1px solid #f0f2f5;
+  border-radius: 18px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+  padding: 22px 26px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  position: relative;
+}
+
+.prep-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+}
+
+.prep-card-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.prep-badges-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.badge-company {
+  background-color: #f0fdfa;
+  color: #0d767d;
+  border: 1px solid #ccfbf1;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 6px;
+}
+
+.badge-custom-tag {
+  background-color: #f5f3ff;
+  color: #6d28d9;
+  border: 1px solid #ddd6fe;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.badge-portal-tag {
+  background-color: #f0f9ff;
+  color: #0369a1;
+  border: 1px solid #bae6fd;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.custom-note-tag {
+  font-size: 11px;
+  font-weight: 600;
+  color: #6d28d9;
+  background-color: #f5f3ff;
+  border: 1px solid #ddd6fe;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+/* Status Selector Dropdown inside Card */
+.status-selector {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  outline: none;
+  border: 1.5px solid transparent;
+  transition: all 0.15s ease;
+}
+
+.status-selector.status-not-started {
+  background-color: #f1f5f9;
+  color: #475569;
+  border-color: #cbd5e1;
+}
+
+.status-selector.status-attempted {
+  background-color: #fef3c7;
+  color: #b45309;
+  border-color: #fde68a;
+}
+
+.status-selector.status-solved {
+  background-color: #dcfce7;
+  color: #15803d;
+  border-color: #bbf7d0;
+}
+
+/* Question Title */
+.prep-item-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 12px;
+  line-height: 1.35;
+}
+
+.prep-item-title a {
+  color: #111827;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.prep-item-title a:hover {
+  color: #0d767d;
+  text-decoration: underline;
+}
+
+/* Personal Notes Section inside Card */
+.prep-notes-box {
+  background-color: #f8fafc;
+  border: 1px solid #eef2f5;
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-top: 10px;
+  margin-bottom: 14px;
+}
+
+.prep-notes-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.btn-edit-note {
+  background: transparent;
+  border: none;
+  color: #0d767d;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 2px 4px;
+}
+
+.btn-edit-note:hover {
+  text-decoration: underline;
+}
+
+.prep-notes-text {
+  font-size: 13px;
+  color: #334155;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  margin: 0;
+}
+
+.prep-notes-empty {
+  color: #94a3b8;
+  font-style: italic;
+  font-size: 12px;
+  margin: 0;
+}
+
+/* Inline Note Editor */
+.inline-note-editor {
+  margin-top: 8px;
+}
+
+.note-textarea {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 13px;
+  border: 1.5px solid #0d767d;
+  border-radius: 8px;
+  outline: none;
+  resize: vertical;
+  min-height: 60px;
+  font-family: inherit;
+  margin-bottom: 8px;
+  box-sizing: border-box;
+}
+
+.note-actions-row {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-save-note-sm {
+  background-color: #0d767d;
+  color: #ffffff;
+  border: none;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-cancel-note-sm {
+  background: #ffffff;
+  color: #64748b;
+  border: 1px solid #cbd5e1;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* Card Bottom Actions Row */
+.prep-card-bottom-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid #f3f4f6;
+  padding-top: 12px;
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.prep-date-info {
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+.prep-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-view-portal {
+  color: #0d767d;
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 12px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid #ccfbf1;
+  background-color: #f0fdfa;
+  transition: all 0.15s ease;
+}
+
+.btn-view-portal:hover {
+  background-color: #0d767d;
+  color: #ffffff;
+  border-color: #0d767d;
+}
+
+.btn-delete-prep {
+  background: transparent;
+  border: 1px solid #fecaca;
+  color: #dc2626;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-delete-prep:hover {
+  background-color: #fef2f2;
+  border-color: #ef4444;
+}
+
+/* Empty State Card */
+.empty-prep-card {
+  background-color: #ffffff;
+  border: 1px dashed #cbd5e1;
+  border-radius: 18px;
+  padding: 48px 24px;
+  text-align: center;
+}
+
+.empty-prep-icon {
+  font-size: 40px;
+  margin-bottom: 12px;
+}
+
+.empty-prep-title {
+  font-size: 18px;
+  font-weight: 800;
+  color: #111827;
+  margin-bottom: 6px;
+}
+
+.empty-prep-text {
+  font-size: 14px;
+  color: #6b7280;
+  max-width: 440px;
+  margin: 0 auto 20px auto;
+  line-height: 1.5;
+}
+
+.empty-prep-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}

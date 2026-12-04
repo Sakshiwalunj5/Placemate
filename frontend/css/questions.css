@@ -1,0 +1,408 @@
+/* Questions feed page styles */
+
+.feed-page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 0 35px 0;
+  overflow-y: auto; /* Natural scrolling for questions feed */
+}
+
+/* Feed Hero / Top Banner */
+.feed-header {
+  margin-bottom: 20px;
+}
+
+.feed-header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 15px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.feed-title h1 {
+  font-size: 26px;
+  font-weight: 800;
+  color: #111827;
+  letter-spacing: -0.02em;
+  margin-bottom: 4px;
+}
+
+.feed-title p {
+  color: #6b7280;
+  font-size: 14px;
+}
+
+/* Post Question CTA Button */
+.btn-post-cta {
+  background-color: #0d767d;
+  color: #ffffff;
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 9px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background-color 0.15s ease;
+  box-shadow: 0 2px 6px rgba(13, 118, 125, 0.25);
+}
+
+.btn-post-cta:hover {
+  background-color: #0a5f64;
+}
+
+/* Search Bar Box */
+.search-container {
+  position: relative;
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.search-input {
+  width: 100%;
+  padding: 12px 16px 12px 42px;
+  font-size: 14px;
+  font-family: inherit;
+  color: #111827;
+  background-color: #ffffff;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+  outline: none;
+  transition: all 0.15s ease;
+}
+
+.search-input:focus {
+  border-color: #0d767d;
+  box-shadow: 0 0 0 3px rgba(13, 118, 125, 0.12);
+}
+
+.search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #9ca3af;
+  font-size: 16px;
+  pointer-events: none;
+}
+
+/* Filter Controls Card */
+.filter-card {
+  background-color: #ffffff;
+  border: 1px solid #eef2f5;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+  padding: 14px 18px;
+  margin-bottom: 22px;
+}
+
+.filter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)) auto;
+  gap: 12px;
+  align-items: center;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.filter-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #4b5563;
+  margin-bottom: 4px;
+}
+
+.filter-select {
+  width: 100%;
+  padding: 8px 10px;
+  font-size: 13px;
+  font-family: inherit;
+  color: #111827;
+  background-color: #f9fafb;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 8px;
+  outline: none;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.filter-select:focus {
+  border-color: #0d767d;
+  background-color: #ffffff;
+}
+
+.btn-reset-filters {
+  background-color: transparent;
+  color: #6b7280;
+  border: 1.5px solid #e5e7eb;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  align-self: flex-end;
+  transition: all 0.15s ease;
+}
+
+.btn-reset-filters:hover {
+  background-color: #f3f4f6;
+  color: #111827;
+  border-color: #d1d5db;
+}
+
+/* Feed Status Bar */
+.feed-status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  font-size: 13px;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.feed-count {
+  font-weight: 700;
+  color: #111827;
+}
+
+/* Questions Cards List */
+.questions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Question Card */
+.question-card {
+  background-color: #ffffff;
+  border: 1px solid #f0f2f5;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+  padding: 20px 24px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  position: relative;
+}
+
+.question-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+  border-color: #d1d5db;
+}
+
+/* Top Meta Row */
+.card-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.badge-company {
+  background-color: #f0fdfa;
+  color: #0d767d;
+  border: 1px solid #ccfbf1;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 6px;
+}
+
+.badge-role {
+  background-color: #f3f4f6;
+  color: #374151;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 6px;
+}
+
+.badge-topic {
+  background-color: #f8fafc;
+  color: #475569;
+  border: 1px solid #e2e8f0;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.badge-year {
+  background-color: #f9fafb;
+  color: #6b7280;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 7px;
+  border-radius: 6px;
+}
+
+/* Difficulty Badges */
+.badge-diff {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+  margin-left: auto; /* Aligns to right */
+}
+
+.badge-diff.easy {
+  background-color: #dcfce7;
+  color: #15803d;
+  border: 1px solid #bbf7d0;
+}
+
+.badge-diff.medium {
+  background-color: #fef3c7;
+  color: #b45309;
+  border: 1px solid #fde68a;
+}
+
+.badge-diff.hard {
+  background-color: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+/* Question Title */
+.question-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 8px;
+  line-height: 1.35;
+}
+
+.question-title a {
+  color: #111827;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.question-title a:hover {
+  color: #0d767d;
+}
+
+/* Question Description Preview */
+.question-desc {
+  font-size: 14px;
+  color: #4b5563;
+  line-height: 1.5;
+  margin-bottom: 16px;
+  /* Show at most 3 lines (14px * 1.5 * 3 = 63px) */
+  max-height: 63px;
+  overflow: hidden;
+}
+
+/* Card Bottom Footer */
+.card-bottom-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid #f3f4f6;
+  padding-top: 12px;
+  margin-top: 4px;
+  font-size: 12px;
+  color: #6b7280;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.posted-by {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.posted-by strong {
+  color: #374151;
+}
+
+.card-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.card-solutions-count {
+  font-size: 13px;
+  font-weight: 600;
+  color: #0d767d;
+  background-color: #f0fdfa;
+  border: 1px solid #ccfbf1;
+  padding: 5px 10px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.btn-add-prep-feed {
+  background-color: #ffffff;
+  color: #0d767d;
+  border: 1px solid #bce6e1;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-add-prep-feed:hover {
+  background-color: #f0fdfa;
+  border-color: #0d767d;
+}
+
+.btn-add-prep-feed.added {
+  background-color: #dcfce7;
+  color: #15803d;
+  border-color: #bbf7d0;
+  cursor: default;
+}
+
+.btn-view-sol {
+  background-color: #0d767d;
+  color: #ffffff;
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 7px;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.btn-view-sol:hover {
+  background-color: #0a5f64;
+}
+
+/* Empty State Card */
+.empty-card {
+  background-color: #ffffff;
+  border: 1px dashed #cbd5e1;
+  border-radius: 16px;
+  padding: 40px 20px;
+  text-align: center;
+  margin-top: 15px;
+}
+
+.empty-card h3 {
+  font-size: 17px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 6px;
+}
+
+.empty-card p {
+  font-size: 14px;
+  color: #6b7280;
+  margin-bottom: 16px;
+}

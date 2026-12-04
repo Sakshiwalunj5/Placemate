@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PlaceMate - My Prep List</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/my-prep.css">
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="nav-brand">
+        <div class="brand-icon-box">&#10003;</div>
+        <span>PlaceMate</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html" data-nav="home">Home</a></li>
+        <li><a href="questions.html" data-nav="questions">Questions</a></li>
+        <li><a href="post-question.html" data-nav="post-question">Post Question</a></li>
+        <li><a href="my-prep.html" data-nav="my-prep">My Prep List</a></li>
+        <li><a href="ai-suggestions.html" data-nav="ai-suggestions">AI Suggestions</a></li>
+        <li id="nav-admin-item" class="hidden"><a href="index.html#admin" data-nav="admin">Admin</a></li>
+      </ul>
+
+      <div class="nav-user">
+        <span id="nav-user-name" class="user-tag hidden"></span>
+        <span id="nav-user-role" class="role-badge hidden"></span>
+        <button type="button" id="nav-logout-btn" class="btn btn-outline btn-sm hidden">Logout</button>
+        <a id="nav-login-link" href="auth.html" class="btn btn-primary btn-sm hidden">Login / Register</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="prep-page">
+    <div class="container">
+
+      <!-- Guest Warning Banner (Visible if user is not logged in) -->
+      <div id="guest-guard-banner" class="prep-guest-banner hidden">
+        <div class="guest-banner-content">
+          <span class="guest-banner-icon">&#128274;</span>
+          <div>
+            <h3 class="guest-banner-title">Login Required</h3>
+            <p class="guest-banner-text">You need to be logged in to access and manage your private interview prep tracker.</p>
+          </div>
+        </div>
+        <a href="auth.html" class="btn btn-primary btn-sm">Login or Register &rarr;</a>
+      </div>
+
+      <!-- Main Prep Content (Hidden if guest) -->
+      <div id="prep-main-content">
+
+        <!-- Page Header -->
+        <div class="prep-header-row">
+          <div>
+            <h1 class="prep-page-title">My Private Prep List</h1>
+            <p class="prep-page-subtitle">
+              Track your interview question solving progress, organize your preparation, and keep personal study notes.
+            </p>
+          </div>
+          <button type="button" id="btn-toggle-custom" class="btn-add-custom">
+            + Add Custom Question
+          </button>
+        </div>
+
+        <!-- 1. Progress Metric Card -->
+        <div class="progress-metric-card">
+          <div class="metric-top-row">
+            <div>
+              <span class="metric-label">Overall Solving Progress</span>
+              <h2 id="metric-progress-text" class="metric-highlight">0 of 0 solved</h2>
+            </div>
+            <div id="metric-percentage-badge" class="metric-percent-pill">0% Solved</div>
+          </div>
+
+          <!-- Progress Bar Fill -->
+          <progress id="progress-bar-fill" class="progress-bar" value="0" max="100"></progress>
+
+          <!-- Quick Stats Breakdown Row -->
+          <div class="stats-breakdown-grid">
+            <div class="stat-box">
+              <span class="stat-num" id="stat-total">0</span>
+              <span class="stat-title">Total Questions</span>
+            </div>
+            <div class="stat-box stat-solved">
+              <span class="stat-num" id="stat-solved">0</span>
+              <span class="stat-title">Solved</span>
+            </div>
+            <div class="stat-box stat-attempted">
+              <span class="stat-num" id="stat-attempted">0</span>
+              <span class="stat-title">Attempted</span>
+            </div>
+            <div class="stat-box stat-not-started">
+              <span class="stat-num" id="stat-not-started">0</span>
+              <span class="stat-title">Not Started</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Add Custom Private Question Collapsible Card -->
+        <div id="custom-question-card" class="custom-question-card hidden">
+          <div class="custom-card-header">
+            <div>
+              <h3 class="custom-form-title">Add Custom Private Question</h3>
+              <p class="custom-form-desc">This question stays private to your account only.</p>
+            </div>
+            <button type="button" id="btn-cancel-custom" class="btn-close-custom">&times;</button>
+          </div>
+
+          <!-- Notification Alert -->
+          <div id="custom-alert" class="alert hidden"></div>
+
+          <form id="custom-question-form">
+            <div class="form-group">
+              <label class="form-label" for="custom-title">Question Title <span class="req">*</span></label>
+              <input
+                type="text"
+                id="custom-title"
+                class="form-input"
+                placeholder="e.g. Implement Dijkstra's Shortest Path Algorithm"
+                required
+              />
+            </div>
+
+            <div class="custom-grid-3">
+              <div class="form-group">
+                <label class="form-label" for="custom-company">Company</label>
+                <input
+                  type="text"
+                  id="custom-company"
+                  class="form-input"
+                  placeholder="e.g. Google, Amazon, TCS"
+                />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="custom-difficulty">Difficulty</label>
+                <select id="custom-difficulty" class="form-input">
+                  <option value="Easy">Easy</option>
+                  <option value="Medium" selected>Medium</option>
+                  <option value="Hard">Hard</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="custom-topic">Topic</label>
+                <input
+                  type="text"
+                  id="custom-topic"
+                  class="form-input"
+                  placeholder="e.g. Graphs, DP, Trees"
+                />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="custom-notes">Personal Notes / Tips</label>
+              <textarea
+                id="custom-notes"
+                class="form-input"
+                rows="3"
+                placeholder="Key things to remember, edge cases, formulas, or LeetCode problem links..."
+              ></textarea>
+            </div>
+
+            <div class="custom-actions-row">
+              <button type="submit" id="btn-save-custom" class="btn-save-custom">
+                Save to Prep List &rarr;
+              </button>
+              <button type="button" id="btn-dismiss-custom" class="btn-cancel-flat">
+                Cancel
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- 3. Filter Controls Card -->
+        <div class="prep-filter-card">
+          <div class="filter-flex-row">
+            <!-- Search Input -->
+            <div class="search-input-box">
+              <input
+                type="text"
+                id="prep-search-input"
+                class="prep-search-input"
+                placeholder="Search your prep list by title, company, or topic..."
+              />
+            </div>
+
+            <!-- Status Filter -->
+            <div class="filter-dropdown-box">
+              <select id="filter-prep-status" class="filter-select">
+                <option value="All">All Statuses</option>
+                <option value="Not Started">Not Started</option>
+                <option value="Attempted">Attempted</option>
+                <option value="Solved">Solved</option>
+              </select>
+            </div>
+
+            <!-- Difficulty Filter -->
+            <div class="filter-dropdown-box">
+              <select id="filter-prep-diff" class="filter-select">
+                <option value="All">All Difficulties</option>
+                <option value="Easy">Easy</option>
+                <option value="Medium">Medium</option>
+                <option value="Hard">Hard</option>
+              </select>
+            </div>
+
+            <!-- Reset Filters -->
+            <button type="button" id="btn-reset-prep-filters" class="btn-reset-filters">
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <!-- 4. Prep List Status & Items Container -->
+        <div id="prep-loading" class="empty-prep-card">
+          <p class="loading-text">Loading your prep list...</p>
+        </div>
+
+        <div id="prep-error" class="empty-prep-card hidden">
+          <p id="prep-error-msg" class="error-text"></p>
+        </div>
+
+        <div id="prep-empty" class="empty-prep-card hidden">
+          <div class="empty-prep-icon">&#128221;</div>
+          <h3 class="empty-prep-title">No questions in this view</h3>
+          <p id="prep-empty-msg" class="empty-prep-text"></p>
+          <div class="empty-prep-actions">
+            <a href="questions.html" class="btn btn-primary btn-sm">Browse Questions Feed &rarr;</a>
+            <button type="button" id="btn-empty-add-custom" class="btn btn-outline btn-sm">
+              + Add Custom Question
+            </button>
+          </div>
+        </div>
+
+        <div id="prep-items-mount" class="prep-items-list"></div>
+
+        <!-- Prep Card Template -->
+        <template id="prep-card-template">
+          <div class="prep-card">
+            <div class="prep-card-top-row">
+              <div class="prep-badges-left">
+                <span class="badge-company"></span>
+                <span class="badge-origin"></span>
+                <span class="badge-role"></span>
+                <span class="badge-topic"></span>
+                <span class="badge-diff"></span>
+              </div>
+
+              <select class="status-selector" title="Change Status">
+                <option value="Not Started">Not Started</option>
+                <option value="Attempted">Attempted</option>
+                <option value="Solved">Solved</option>
+              </select>
+            </div>
+
+            <h3 class="prep-item-title">
+              <a href="#" class="prep-title-link hidden" title="Click to view question & solutions"></a>
+              <span class="prep-title-text hidden"></span>
+            </h3>
+
+            <div class="prep-notes-box">
+              <div class="prep-notes-header">
+                <span>Personal Study Notes</span>
+                <button type="button" class="btn-edit-note">Edit Note</button>
+              </div>
+
+              <div class="notes-view">
+                <p class="prep-notes-text hidden"></p>
+                <p class="prep-notes-empty hidden">
+                  No personal notes yet. Click 'Edit Note' to add intuition, tips, or reminders.
+                </p>
+              </div>
+
+              <div class="inline-note-editor hidden">
+                <textarea class="note-textarea" rows="2" placeholder="Write your private notes..."></textarea>
+                <div class="note-actions-row">
+                  <button type="button" class="btn-save-note-sm">Save</button>
+                  <button type="button" class="btn-cancel-note-sm">Cancel</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="prep-card-bottom-row">
+              <span class="prep-date-info"></span>
+              <div class="prep-card-actions">
+                <a href="#" class="btn-view-portal hidden">View Solutions &rarr;</a>
+                <span class="custom-note-tag hidden">&#128221; Personal Entry</span>
+                <button type="button" class="btn-delete-prep" title="Remove from prep list">
+                  Remove
+                </button>
+              </div>
+            </div>
+          </div>
+        </template>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Clean White Footer Bar (13px, Center-Aligned) -->
+  <footer>
+    <div class="container footer-container">
+      <span class="footer-text">PlaceMate &middot; Peer-Driven Interview Preparation Portal</span>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="js/my-prep.js"></script>
+</body>
+</html>

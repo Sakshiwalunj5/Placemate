@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PlaceMate - Peer-Driven Interview Preparation</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="nav-brand">
+        <div class="brand-icon-box">&#10003;</div>
+        <span>PlaceMate</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html" data-nav="home">Home</a></li>
+        <li><a href="questions.html" data-nav="questions">Questions</a></li>
+        <li><a href="post-question.html" data-nav="post-question">Post Question</a></li>
+        <li><a href="my-prep.html" data-nav="my-prep">My Prep List</a></li>
+        <li><a href="ai-suggestions.html" data-nav="ai-suggestions">AI Suggestions</a></li>
+        <li id="nav-admin-item" class="hidden"><a href="index.html#admin" data-nav="admin">Admin</a></li>
+      </ul>
+
+      <div class="nav-user">
+        <span id="nav-user-name" class="user-tag hidden"></span>
+        <span id="nav-user-role" class="role-badge hidden"></span>
+        <button type="button" id="nav-logout-btn" class="btn btn-outline btn-sm hidden">Logout</button>
+        <a id="nav-login-link" href="auth.html" class="btn btn-primary btn-sm hidden">Login / Register</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Header Banner -->
+  <section class="home-header">
+    <div class="container">
+      <h1 class="home-title">Peer-Driven Interview Preparation</h1>
+      <p class="home-subtitle">
+        Share real interview questions, view multiple solution approaches, and prepare privately with AI-guided assistance.
+      </p>
+
+      <div id="user-info-banner" class="user-welcome-card">
+        <div>
+          <span id="user-welcome-guest" class="user-welcome-text">You are currently browsing as a guest.</span>
+          <span id="user-welcome-member" class="user-welcome-text hidden">
+            Welcome back, <strong id="home-user-name"></strong> (<span id="home-user-role"></span>)
+          </span>
+        </div>
+        <div id="user-welcome-action">
+          <a id="home-login-btn" href="auth.html" class="btn btn-primary btn-sm">Login / Register</a>
+          <button type="button" id="home-logout-btn" class="btn btn-outline btn-sm hidden">Logout</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Modules Grid -->
+  <main class="container">
+    <h2 class="modules-heading">PlaceMate Modules</h2>
+
+    <div class="dashboard-grid">
+      <!-- 1. Authentication -->
+      <div class="dashboard-card">
+        <div>
+          <div class="card-icon">&#128272;</div>
+          <h3>1. Authentication</h3>
+          <p>Secure student and admin login/registration with encrypted passwords.</p>
+        </div>
+        <span class="badge-status badge-active">&#10003; Live & Ready</span>
+      </div>
+
+      <!-- 2. Questions Feed -->
+      <div class="dashboard-card">
+        <div>
+          <div class="card-icon">&#128218;</div>
+          <h3>2. Questions Feed</h3>
+          <p>Browse questions asked by companies like Google, TCS, Infosys, and Amazon with filters.</p>
+        </div>
+        <a href="questions.html" class="card-link-btn">Explore Feed &rarr;</a>
+      </div>
+
+      <!-- 3. Post Question -->
+      <div class="dashboard-card">
+        <div>
+          <div class="card-icon">&#10133;</div>
+          <h3>3. Post a Question</h3>
+          <p>Contribute real questions with company, role, difficulty, topic, and interview year.</p>
+        </div>
+        <a href="post-question.html" class="card-link-btn">Post Question &rarr;</a>
+      </div>
+
+      <!-- 4. Question Solutions -->
+      <div class="dashboard-card">
+        <div>
+          <div class="card-icon">&#128161;</div>
+          <h3>4. Question & Solutions</h3>
+          <p>Detailed view with multiple code solutions, complexity analysis, and upvoting.</p>
+        </div>
+        <a href="questions.html" class="card-link-btn">View Solutions &rarr;</a>
+      </div>
+
+      <!-- 5. My Prep List -->
+      <div class="dashboard-card">
+        <div>
+          <div class="card-icon">&#127919;</div>
+          <h3>5. My Prep List</h3>
+          <p>Personal private study list with progress tracking (Not started, Attempted, Solved).</p>
+        </div>
+        <a href="my-prep.html" class="card-link-btn">My Prep List &rarr;</a>
+      </div>
+
+      <!-- 6. AI Suggestions -->
+      <div class="dashboard-card">
+        <div>
+          <div class="card-icon">&#129302;</div>
+          <h3>6. AI Suggestions</h3>
+          <p>Generate company and role-specific interview questions using AI.</p>
+        </div>
+        <a href="ai-suggestions.html" class="card-link-btn">AI Suggestions &rarr;</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Clean White Footer Bar (13px, Center-Aligned) -->
+  <footer>
+    <div class="container footer-container">
+      <span class="footer-text">PlaceMate &middot; Peer-Driven Interview Preparation Portal</span>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>
